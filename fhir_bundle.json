@@ -1,0 +1,97 @@
+{
+  "resourceType": "Bundle",
+  "id": "transport-bundle-2026-001",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Specimen",
+        "id": "SMP-2026-101",
+        "type": {
+          "text": "Vollblut"
+        },
+        "collection": {
+          "collector": {
+            "display": "Ordination Graz-Eggenberg"
+          }
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "OBS-TEMP-101",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "60832-3",
+              "display": "Specimen temperature"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Specimen/SMP-2026-101"
+        },
+        "valueQuantity": {
+          "value": 4.2,
+          "unit": "Cel",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        },
+        "extension": [
+          {
+            "url": "https://example.org/fhir/StructureDefinition/transport-duration-minutes",
+            "valueInteger": 45
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Specimen",
+        "id": "SMP-2026-102",
+        "type": {
+          "text": "Serum"
+        },
+        "collection": {
+          "collector": {
+            "display": "Klinikum Graz"
+          }
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "OBS-TEMP-102",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "60832-3",
+              "display": "Specimen temperature"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Specimen/SMP-2026-102"
+        },
+        "valueQuantity": {
+          "value": 11.4,
+          "unit": "Cel",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        },
+        "extension": [
+          {
+            "url": "https://example.org/fhir/StructureDefinition/transport-duration-minutes",
+            "valueInteger": 140
+          }
+        ]
+      }
+    }
+  ]
+}
