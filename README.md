@@ -20,3 +20,11 @@ Das Projekt nutzt ausschließlich die Python-Standardbibliothek (Python 3.10+).
    ```bash
    git clone [https://github.com/AceP62/med-sample-tracker.git](https://github.com/AceP62/med-sample-tracker.git)
    cd med-sample-tracker
+
+
+## Markdowns
+- [x] Export der Alarme in eine separate Log-Datei (`alerts.json`) inklusive Schweregrad (`WARNING`/`CRITICAL`)
+
+
+
+Probe SMP-2026-102 - Überschritten: Überhitzung

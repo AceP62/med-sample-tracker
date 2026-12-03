@@ -1,0 +1,30 @@
+{
+    "default": {
+        "min_temp_c": 2.0,
+        "max_temp_c": 8.0,
+        "critical_min_temp_c": 1.0,
+        "critical_max_temp_c": 10.0,
+        "max_transport_minutes": 120
+    },
+    "Vollblut": {
+        "min_temp_c": 2.0,
+        "max_temp_c": 8.0,
+        "critical_min_temp_c": 1.0,
+        "critical_max_temp_c": 10.0,
+        "max_transport_minutes": 120
+    },
+    "Serum": {
+        "min_temp_c": 2.0,
+        "max_temp_c": 8.0,
+        "critical_min_temp_c": 0.0,
+        "critical_max_temp_c": 12.0,
+        "max_transport_minutes": 180
+    },
+    "Plasma": {
+        "min_temp_c": -30.0,
+        "max_temp_c": -18.0,
+        "critical_min_temp_c": -40.0,
+        "critical_max_temp_c": -10.0,
+        "max_transport_minutes": 240
+    }
+}

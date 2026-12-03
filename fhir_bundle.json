@@ -11,6 +11,7 @@
           "text": "Vollblut"
         },
         "collection": {
+          "collectedDateTime": "2026-11-24T08:00:00+01:00",
           "collector": {
             "display": "Ordination Graz-Eggenberg"
           }
@@ -34,18 +35,13 @@
         "subject": {
           "reference": "Specimen/SMP-2026-101"
         },
+        "effectiveDateTime": "2026-11-24T08:45:00+01:00",
         "valueQuantity": {
           "value": 4.2,
           "unit": "Cel",
           "system": "http://unitsofmeasure.org",
           "code": "Cel"
-        },
-        "extension": [
-          {
-            "url": "https://example.org/fhir/StructureDefinition/transport-duration-minutes",
-            "valueInteger": 45
-          }
-        ]
+        }
       }
     },
     {
@@ -56,6 +52,7 @@
           "text": "Serum"
         },
         "collection": {
+          "collectedDateTime": "2026-11-24T08:10:00+01:00",
           "collector": {
             "display": "Klinikum Graz"
           }
@@ -79,18 +76,13 @@
         "subject": {
           "reference": "Specimen/SMP-2026-102"
         },
+        "effectiveDateTime": "2026-11-24T10:30:00+01:00",
         "valueQuantity": {
           "value": 11.4,
           "unit": "Cel",
           "system": "http://unitsofmeasure.org",
           "code": "Cel"
-        },
-        "extension": [
-          {
-            "url": "https://example.org/fhir/StructureDefinition/transport-duration-minutes",
-            "valueInteger": 140
-          }
-        ]
+        }
       }
     }
   ]
