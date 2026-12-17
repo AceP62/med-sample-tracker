@@ -1,23 +1,16 @@
 {
-    "generated_at": "2026-11-24T10:33:51",
+    "generated_at": "2026-12-03T13:25:04",
     "source_format": "HL7 FHIR R4 Bundle",
-    "total_alerts": 2,
+    "total_alerts": 1,
     "alerts": [
         {
             "sample_id": "SMP-2026-102",
             "sample_type": "Serum",
             "origin": "Klinikum Graz",
-            "severity": "CRITICAL",
+            "severity": "WARNING",
             "type": "TEMPERATURE_HIGH",
+            "applied_rule": "Serum",
             "message": "Überhitzung (11.4 °C - Maximum: 8.0 °C)"
-        },
-        {
-            "sample_id": "SMP-2026-102",
-            "sample_type": "Serum",
-            "origin": "Klinikum Graz",
-            "severity": "CRITICAL",
-            "type": "TRANSPORT_TIMEOUT",
-            "message": "Transportzeit überschritten (140 Min. - Maximum: 120 Min.)"
         }
     ]
 }

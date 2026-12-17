@@ -1,0 +1,8 @@
+sample_id,sample_type,origin,temperature_c,transport_minutes
+SMP-CSV-001,Vollblut,Ordination Graz-Eggenberg,4.5,45
+SMP-CSV-002,Serum,Klinikum Graz,10.5,110
+SMP-CSV-003,Vollblut,LKH Graz II,12.8,95
+SMP-CSV-004,Plasma,Blutbank Steiermark,-22.0,180
+SMP-CSV-005,Plasma,Blutbank Steiermark,-8.5,260
+SMP-CSV-006,Liquor,Neurologie Graz,1.2,135
+SMP-CSV-007,Vollblut,Praxis Lendplatz,6.0,120
