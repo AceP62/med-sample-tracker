@@ -1,6 +1,6 @@
 {
   "resourceType": "Bundle",
-  "id": "transport-timeseries-2026-001",
+  "id": "transport-timeseries-2026-002",
   "type": "collection",
   "entry": [
     {
@@ -17,7 +17,7 @@
     {
       "resource": {
         "resourceType": "Observation",
-        "id": "OBS-TS-001-1",
+        "id": "OBS-001-1",
         "status": "final",
         "subject": { "reference": "Specimen/SMP-TS-001" },
         "effectiveDateTime": "2026-11-24T08:10:00+01:00",
@@ -27,23 +27,44 @@
     {
       "resource": {
         "resourceType": "Observation",
-        "id": "OBS-TS-001-2",
+        "id": "OBS-001-2",
         "status": "final",
         "subject": { "reference": "Specimen/SMP-TS-001" },
         "effectiveDateTime": "2026-11-24T08:20:00+01:00",
-        "valueQuantity": { "value": 4.8, "unit": "Cel", "code": "Cel" }
+        "valueQuantity": { "value": 4.6, "unit": "Cel", "code": "Cel" }
       }
     },
     {
       "resource": {
         "resourceType": "Observation",
-        "id": "OBS-TS-001-3",
+        "id": "OBS-001-3",
         "status": "final",
         "subject": { "reference": "Specimen/SMP-TS-001" },
         "effectiveDateTime": "2026-11-24T08:30:00+01:00",
+        "valueQuantity": { "value": 5.0, "unit": "Cel", "code": "Cel" }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "OBS-001-4",
+        "status": "final",
+        "subject": { "reference": "Specimen/SMP-TS-001" },
+        "effectiveDateTime": "2026-11-24T08:40:00+01:00",
+        "valueQuantity": { "value": 4.9, "unit": "Cel", "code": "Cel" }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "OBS-001-5",
+        "status": "final",
+        "subject": { "reference": "Specimen/SMP-TS-001" },
+        "effectiveDateTime": "2026-11-24T08:50:00+01:00",
         "valueQuantity": { "value": 5.1, "unit": "Cel", "code": "Cel" }
       }
     },
+
     {
       "resource": {
         "resourceType": "Specimen",
@@ -58,7 +79,7 @@
     {
       "resource": {
         "resourceType": "Observation",
-        "id": "OBS-TS-002-1",
+        "id": "OBS-002-1",
         "status": "final",
         "subject": { "reference": "Specimen/SMP-TS-002" },
         "effectiveDateTime": "2026-11-24T08:10:00+01:00",
@@ -68,7 +89,7 @@
     {
       "resource": {
         "resourceType": "Observation",
-        "id": "OBS-TS-002-2",
+        "id": "OBS-002-2",
         "status": "final",
         "subject": { "reference": "Specimen/SMP-TS-002" },
         "effectiveDateTime": "2026-11-24T08:20:00+01:00",
@@ -78,7 +99,7 @@
     {
       "resource": {
         "resourceType": "Observation",
-        "id": "OBS-TS-002-3",
+        "id": "OBS-002-3",
         "status": "final",
         "subject": { "reference": "Specimen/SMP-TS-002" },
         "effectiveDateTime": "2026-11-24T08:30:00+01:00",
@@ -88,7 +109,7 @@
     {
       "resource": {
         "resourceType": "Observation",
-        "id": "OBS-TS-002-4",
+        "id": "OBS-002-4",
         "status": "final",
         "subject": { "reference": "Specimen/SMP-TS-002" },
         "effectiveDateTime": "2026-11-24T08:40:00+01:00",
@@ -98,11 +119,259 @@
     {
       "resource": {
         "resourceType": "Observation",
-        "id": "OBS-TS-002-5",
+        "id": "OBS-002-5",
         "status": "final",
         "subject": { "reference": "Specimen/SMP-TS-002" },
         "effectiveDateTime": "2026-11-24T08:50:00+01:00",
         "valueQuantity": { "value": 10.5, "unit": "Cel", "code": "Cel" }
+      }
+    },
+
+    {
+      "resource": {
+        "resourceType": "Specimen",
+        "id": "SMP-TS-003",
+        "type": { "text": "Vollblut" },
+        "collection": {
+          "collectedDateTime": "2026-11-24T08:00:00+01:00",
+          "collector": { "display": "LKH Graz II" }
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "OBS-003-1",
+        "status": "final",
+        "subject": { "reference": "Specimen/SMP-TS-003" },
+        "effectiveDateTime": "2026-11-24T08:10:00+01:00",
+        "valueQuantity": { "value": 5.5, "unit": "Cel", "code": "Cel" }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "OBS-003-2",
+        "status": "final",
+        "subject": { "reference": "Specimen/SMP-TS-003" },
+        "effectiveDateTime": "2026-11-24T08:20:00+01:00",
+        "valueQuantity": { "value": 8.7, "unit": "Cel", "code": "Cel" }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "OBS-003-3",
+        "status": "final",
+        "subject": { "reference": "Specimen/SMP-TS-003" },
+        "effectiveDateTime": "2026-11-24T08:30:00+01:00",
+        "valueQuantity": { "value": 6.4, "unit": "Cel", "code": "Cel" }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "OBS-003-4",
+        "status": "final",
+        "subject": { "reference": "Specimen/SMP-TS-003" },
+        "effectiveDateTime": "2026-11-24T08:40:00+01:00",
+        "valueQuantity": { "value": 5.8, "unit": "Cel", "code": "Cel" }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "OBS-003-5",
+        "status": "final",
+        "subject": { "reference": "Specimen/SMP-TS-003" },
+        "effectiveDateTime": "2026-11-24T08:50:00+01:00",
+        "valueQuantity": { "value": 5.2, "unit": "Cel", "code": "Cel" }
+      }
+    },
+
+    {
+      "resource": {
+        "resourceType": "Specimen",
+        "id": "SMP-TS-004",
+        "type": { "text": "Serum" },
+        "collection": {
+          "collectedDateTime": "2026-11-24T08:00:00+01:00",
+          "collector": { "display": "Praxis Lendplatz" }
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "OBS-004-1",
+        "status": "final",
+        "subject": { "reference": "Specimen/SMP-TS-004" },
+        "effectiveDateTime": "2026-11-24T08:10:00+01:00",
+        "valueQuantity": { "value": 3.1, "unit": "Cel", "code": "Cel" }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "OBS-004-2",
+        "status": "final",
+        "subject": { "reference": "Specimen/SMP-TS-004" },
+        "effectiveDateTime": "2026-11-24T08:20:00+01:00",
+        "valueQuantity": { "value": 1.6, "unit": "Cel", "code": "Cel" }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "OBS-004-3",
+        "status": "final",
+        "subject": { "reference": "Specimen/SMP-TS-004" },
+        "effectiveDateTime": "2026-11-24T08:30:00+01:00",
+        "valueQuantity": { "value": 1.2, "unit": "Cel", "code": "Cel" }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "OBS-004-4",
+        "status": "final",
+        "subject": { "reference": "Specimen/SMP-TS-004" },
+        "effectiveDateTime": "2026-11-24T08:40:00+01:00",
+        "valueQuantity": { "value": 2.4, "unit": "Cel", "code": "Cel" }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "OBS-004-5",
+        "status": "final",
+        "subject": { "reference": "Specimen/SMP-TS-004" },
+        "effectiveDateTime": "2026-11-24T08:50:00+01:00",
+        "valueQuantity": { "value": 3.0, "unit": "Cel", "code": "Cel" }
+      }
+    },
+
+    {
+      "resource": {
+        "resourceType": "Specimen",
+        "id": "SMP-TS-005",
+        "type": { "text": "Liquor" },
+        "collection": {
+          "collectedDateTime": "2026-11-24T08:00:00+01:00",
+          "collector": { "display": "Neurologie Graz" }
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "OBS-005-1",
+        "status": "final",
+        "subject": { "reference": "Specimen/SMP-TS-005" },
+        "effectiveDateTime": "2026-11-24T08:10:00+01:00",
+        "valueQuantity": { "value": 6.8, "unit": "Cel", "code": "Cel" }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "OBS-005-2",
+        "status": "final",
+        "subject": { "reference": "Specimen/SMP-TS-005" },
+        "effectiveDateTime": "2026-11-24T08:20:00+01:00",
+        "valueQuantity": { "value": 7.5, "unit": "Cel", "code": "Cel" }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "OBS-005-3",
+        "status": "final",
+        "subject": { "reference": "Specimen/SMP-TS-005" },
+        "effectiveDateTime": "2026-11-24T08:30:00+01:00",
+        "valueQuantity": { "value": 8.4, "unit": "Cel", "code": "Cel" }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "OBS-005-4",
+        "status": "final",
+        "subject": { "reference": "Specimen/SMP-TS-005" },
+        "effectiveDateTime": "2026-11-24T08:40:00+01:00",
+        "valueQuantity": { "value": 9.9, "unit": "Cel", "code": "Cel" }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "OBS-005-5",
+        "status": "final",
+        "subject": { "reference": "Specimen/SMP-TS-005" },
+        "effectiveDateTime": "2026-11-24T08:50:00+01:00",
+        "valueQuantity": { "value": 11.2, "unit": "Cel", "code": "Cel" }
+      }
+    },
+
+    {
+      "resource": {
+        "resourceType": "Specimen",
+        "id": "SMP-TS-006",
+        "type": { "text": "Plasma" },
+        "collection": {
+          "collectedDateTime": "2026-11-24T08:00:00+01:00",
+          "collector": { "display": "Blutbank Steiermark" }
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "OBS-006-1",
+        "status": "final",
+        "subject": { "reference": "Specimen/SMP-TS-006" },
+        "effectiveDateTime": "2026-11-24T08:10:00+01:00",
+        "valueQuantity": { "value": -24.0, "unit": "Cel", "code": "Cel" }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "OBS-006-2",
+        "status": "final",
+        "subject": { "reference": "Specimen/SMP-TS-006" },
+        "effectiveDateTime": "2026-11-24T08:20:00+01:00",
+        "valueQuantity": { "value": -23.1, "unit": "Cel", "code": "Cel" }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "OBS-006-3",
+        "status": "final",
+        "subject": { "reference": "Specimen/SMP-TS-006" },
+        "effectiveDateTime": "2026-11-24T08:30:00+01:00",
+        "valueQuantity": { "value": -22.5, "unit": "Cel", "code": "Cel" }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "OBS-006-4",
+        "status": "final",
+        "subject": { "reference": "Specimen/SMP-TS-006" },
+        "effectiveDateTime": "2026-11-24T08:40:00+01:00",
+        "valueQuantity": { "value": -21.8, "unit": "Cel", "code": "Cel" }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "OBS-006-5",
+        "status": "final",
+        "subject": { "reference": "Specimen/SMP-TS-006" },
+        "effectiveDateTime": "2026-11-24T08:50:00+01:00",
+        "valueQuantity": { "value": -22.0, "unit": "Cel", "code": "Cel" }
       }
     }
   ]

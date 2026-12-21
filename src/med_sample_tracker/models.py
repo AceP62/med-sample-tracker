@@ -52,4 +52,3 @@ class AlertRecord(Alert):
     sample_id: str
     sample_type: str
     origin: str
-    

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from datetime import timezone
 
 from med_sample_tracker.models import (
@@ -127,8 +128,7 @@ def analyze_sample(
                 "type": "TRANSPORT_TIMEOUT",
                 "applied_rule": rule_source,
                 "message": (
-                    f"Transportzeit überschritten ({minutes} Min. - "
-                    f"Maximum: {max_minutes} Min.)"
+                    f"Transportzeit überschritten ({minutes} Min. - Maximum: {max_minutes} Min.)"
                 ),
             }
         )
@@ -164,3 +164,104 @@ def analyze_samples(
             )
 
     return all_alert_records, affected_samples
+
+
+# Standard-Konstanten für die Mean Kinetic Temperature (USP / ICH Q1A)
+DEFAULT_ACTIVATION_ENERGY_J_PER_MOL = 83_144.72  # 83.144 kJ/mol
+GAS_CONSTANT_J_PER_MOL_K = 8.314472
+
+
+def calculate_mkt(
+    temperatures_c: list[float],
+    activation_energy: float = DEFAULT_ACTIVATION_ENERGY_J_PER_MOL,
+) -> float:
+    """Berechnet die Mean Kinetic Temperature (MKT) in °C aus einer Temperatur-Liste."""
+    if not temperatures_c:
+        raise ValueError("Temperaturliste für MKT-Berechnung darf nicht leer sein.")
+
+    factor = activation_energy / GAS_CONSTANT_J_PER_MOL_K
+    exp_terms = [math.exp(-factor / (temp_c + 273.15)) for temp_c in temperatures_c]
+    mean_exp = sum(exp_terms) / len(exp_terms)
+    mkt_kelvin = factor / (-math.log(mean_exp))
+    return round(mkt_kelvin - 273.15, 2)
+
+
+def calculate_series_stats(sample: SampleRecord) -> dict[str, float]:
+    """Berechnet Kennzahlen (Min, Max, Durchschnitt, MKT) für eine Probe."""
+    readings = sample.get("readings") or [
+        {"timestamp": None, "temperature_c": float(sample["temperature_c"])}
+    ]
+    temps = [float(r["temperature_c"]) for r in readings]
+
+    return {
+        "min_temp_c": round(min(temps), 2),
+        "max_temp_c": round(max(temps), 2),
+        "avg_temp_c": round(sum(temps) / len(temps), 2),
+        "mkt_c": calculate_mkt(temps),
+    }
+
+
+def calculate_temperature_trend(
+    sample: SampleRecord,
+    thresholds: ThresholdRule,
+) -> dict[str, float | str | None]:
+    """Berechnet die aktuelle Temperatur-Steigungsrate (°C/Min.) und eine Frühwarnung.
+
+    Betrachtet die letzten 2–3 zeitgestempelten Messpunkte einer Zeitreihe.
+    Gibt ``slope_c_per_min`` (float), ``direction`` ('rising', 'falling', 'stable')
+    und ``warning_message`` (str | None) zurück.
+    """
+    readings = [r for r in (sample.get("readings") or []) if r.get("timestamp") is not None]
+    if len(readings) < 2:
+        return {"slope_c_per_min": 0.0, "direction": "stable", "warning_message": None}
+
+    # Die letzten max. 3 Messpunkte für den aktuellen Trend nutzen
+    window = readings[-3:]
+    dt_first = parse_iso_timestamp(str(window[0]["timestamp"]))
+    dt_last = parse_iso_timestamp(str(window[-1]["timestamp"]))
+    if dt_first.tzinfo is None:
+        dt_first = dt_first.replace(tzinfo=timezone.utc)
+    if dt_last.tzinfo is None:
+        dt_last = dt_last.replace(tzinfo=timezone.utc)
+
+    minutes = (dt_last - dt_first).total_seconds() / 60
+    if minutes <= 0:
+        return {"slope_c_per_min": 0.0, "direction": "stable", "warning_message": None}
+
+    temp_first = float(window[0]["temperature_c"])
+    temp_last = float(window[-1]["temperature_c"])
+    slope = (temp_last - temp_first) / minutes
+
+    if abs(slope) < 0.005:
+        direction = "stable"
+    elif slope > 0:
+        direction = "rising"
+    else:
+        direction = "falling"
+
+    warning_message: str | None = None
+    min_temp = thresholds["min_temp_c"]
+    max_temp = thresholds["max_temp_c"]
+
+    # Frühwarnung nur, wenn die Probe aktuell noch IM Normbereich liegt
+    if min_temp <= temp_last <= max_temp:
+        if slope > 0.01:
+            eta_min = round((max_temp - temp_last) / slope)
+            if 0 < eta_min <= 60:
+                warning_message = (
+                    f"Temperatur steigt um {slope:+.3f} °C/Min. – "
+                    f"Grenzwert ({max_temp} °C) voraussichtlich in ~{eta_min} Min. erreicht."
+                )
+        elif slope < -0.01:
+            eta_min = round((min_temp - temp_last) / slope)
+            if 0 < eta_min <= 60:
+                warning_message = (
+                    f"Temperatur fällt um {slope:+.3f} °C/Min. – "
+                    f"Grenzwert ({min_temp} °C) voraussichtlich in ~{eta_min} Min. erreicht."
+                )
+
+    return {
+        "slope_c_per_min": round(slope, 3),
+        "direction": direction,
+        "warning_message": warning_message,
+    }

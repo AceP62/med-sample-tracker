@@ -7,7 +7,13 @@ from pathlib import Path
 
 import pytest
 
-from med_sample_tracker.analyzer import analyze_sample, analyze_samples
+from med_sample_tracker.analyzer import (
+    analyze_sample,
+    analyze_samples,
+    calculate_mkt,
+    calculate_series_stats,
+    calculate_temperature_trend,
+)
 from med_sample_tracker.cli import main as cli_main
 from med_sample_tracker.parsers import (
     calculate_transport_minutes,
@@ -334,6 +340,7 @@ def test_cli_missing_input_returns_error_code(tmp_path: Path):
     exit_code = cli_main(["--input", str(tmp_path / "missing.csv")])
     assert exit_code == 1
 
+
 def test_fhir_timeseries_sorts_and_computes_duration(tmp_path: Path):
     bundle = {
         "resourceType": "Bundle",
@@ -393,4 +400,80 @@ def test_excursion_escalates_to_critical_after_max_minutes(sample_rules):
     assert len(alerts) == 1
     assert alerts[0]["severity"] == "CRITICAL"
     assert "über 20 Min." in alerts[0]["message"]
-    
+
+
+def test_calculate_mkt_constant_temperature():
+    """Bei konstanter Temperatur muss die MKT exakt dem Ausgangswert entsprechen."""
+    assert calculate_mkt([5.0, 5.0, 5.0, 5.0]) == 5.0
+
+
+def test_calculate_mkt_weights_high_spikes_stronger():
+    """Eine hohe Temperaturspitze muss die MKT über den einfachen Durchschnitt heben."""
+    temps = [4.0, 4.0, 4.0, 12.0]
+    avg = sum(temps) / len(temps)
+    mkt = calculate_mkt(temps)
+    assert mkt > avg
+    assert mkt == 6.82
+
+
+def test_calculate_mkt_empty_list_raises():
+    with pytest.raises(ValueError, match="darf nicht leer sein"):
+        calculate_mkt([])
+
+
+def test_calculate_series_stats():
+    sample = {
+        "sample_id": "SMP-STAT",
+        "sample_type": "Serum",
+        "origin": "Graz",
+        "temperature_c": 10.5,
+        "transport_minutes": 50,
+        "readings": [
+            {"timestamp": "2026-11-24T08:10:00+01:00", "temperature_c": 6.0},
+            {"timestamp": "2026-11-24T08:20:00+01:00", "temperature_c": 9.1},
+            {"timestamp": "2026-11-24T08:30:00+01:00", "temperature_c": 9.8},
+            {"timestamp": "2026-11-24T08:40:00+01:00", "temperature_c": 10.2},
+            {"timestamp": "2026-11-24T08:50:00+01:00", "temperature_c": 10.5},
+        ],
+    }
+    stats = calculate_series_stats(sample)
+    assert stats["min_temp_c"] == 6.0
+    assert stats["max_temp_c"] == 10.5
+    assert stats["avg_temp_c"] == 9.12
+    assert stats["mkt_c"] >= stats["avg_temp_c"]
+
+
+def test_calculate_temperature_trend_warns_before_breach(sample_rules):
+    sample = {
+        "sample_id": "SMP-TREND",
+        "sample_type": "Vollblut",
+        "origin": "Graz",
+        "temperature_c": 7.4,
+        "transport_minutes": 20,
+        "readings": [
+            {"timestamp": "2026-11-24T08:00:00+01:00", "temperature_c": 6.2},
+            {"timestamp": "2026-11-24T08:10:00+01:00", "temperature_c": 6.8},
+            {"timestamp": "2026-11-24T08:20:00+01:00", "temperature_c": 7.4},
+        ],
+    }
+    thresholds = sample_rules["default"]
+    trend = calculate_temperature_trend(sample, thresholds)
+    assert trend["direction"] == "rising"
+    assert trend["slope_c_per_min"] == 0.06
+    assert trend["warning_message"] is not None
+    assert "~10 Min." in trend["warning_message"]
+
+
+def test_calculate_temperature_trend_single_reading_is_stable(sample_rules):
+    sample = {
+        "sample_id": "SMP-SINGLE",
+        "sample_type": "Vollblut",
+        "origin": "Graz",
+        "temperature_c": 5.0,
+        "transport_minutes": 10,
+        "readings": [{"timestamp": None, "temperature_c": 5.0}],
+    }
+    trend = calculate_temperature_trend(sample, sample_rules["default"])
+    assert trend["direction"] == "stable"
+    assert trend["slope_c_per_min"] == 0.0
+    assert trend["warning_message"] is None

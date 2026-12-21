@@ -32,6 +32,10 @@ dev = [
     "pytest-cov>=5.0",
     "ruff>=0.6.0",
 ]
+dashboard = [
+    "streamlit>=1.35",
+    "pandas>=2.0",
+]
 
 [project.scripts]
 med-tracker = "med_sample_tracker.cli:main"
@@ -50,6 +54,3 @@ target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
-
-[project.optional-dependencies]
-dashboard = ["streamlit>=1.35", "pandas>=2.0"]
