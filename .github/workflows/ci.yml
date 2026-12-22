@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.10", "3.11", "3.12"]
+        python-version: ["3.11", "3.12"]
 
     steps:
       - name: Repository auschecken
@@ -32,3 +32,4 @@ jobs:
 
       - name: Unit-Tests und Coverage ausführen (pytest)
         run: pytest --cov=med_sample_tracker --cov-report=term-missing
+         
